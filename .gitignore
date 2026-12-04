@@ -1,0 +1,6 @@
+data/,
+.venv/,
+.idea/,
+*.pth.
+best.pth,
+history.json,
