@@ -62,9 +62,9 @@ def get_dataloaders(batch_size=128, val_size=5000, num_workers=4, seed=42):
     #   - train_full_aug  -> для обучения (с аугментациями)
     #   - train_full_noaug -> для валидации (без аугментаций)
     # Если просто сделать random_split, валидация тоже получит аугментации, а это неправильно.
-    train_full_aug = datasets.CIFAR10(DATA_DIR, train=True, download=False, transform=train_tf)
-    train_full_noaug = datasets.CIFAR10(DATA_DIR, train=True, download=False, transform=test_tf)
-    test_set = datasets.CIFAR10(DATA_DIR, train=False, download=False, transform=test_tf)
+    train_full_aug = datasets.CIFAR10(DATA_DIR, train=True, download=True, transform=train_tf)
+    train_full_noaug = datasets.CIFAR10(DATA_DIR, train=True, download=True, transform=test_tf)
+    test_set = datasets.CIFAR10(DATA_DIR, train=False, download=True, transform=test_tf)
 
     # Перемешиваем индексы 0..49999 с фиксированным seed и делим на train / val
     generator = torch.Generator().manual_seed(seed)

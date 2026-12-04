@@ -1,6 +1,17 @@
-data/,
-.venv/,
-.idea/,
-*.pth.
-best.pth,
-history.json,
+# Датасет (скачивается автоматически при первом запуске)
+data/
+
+# Виртуальное окружение и настройки IDE
+.venv/
+venv/
+.idea/
+.vscode/
+
+# Кэш Python
+__pycache__/
+*.pyc
+
+# Веса моделей и логи
+*.pth
+*.pt
+*.log
